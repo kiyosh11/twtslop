@@ -3,3 +3,4 @@ dist/
 node_modules/
 .npm-cache/
 *.log
+_site/
