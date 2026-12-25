@@ -9,7 +9,7 @@
   const DEFAULT_ABOUT_QUERY = "TzOG2twZEfhr9KmClvVVqA";
   // X's public web-app token (the same for every visitor; not a user secret).
   const X_WEB_BEARER = "Bearer AAAAAAAAAAAAAAAAAAAAANRILgAAAAAAnNwIzUejRCOuH5E6I8xnZz4puTs%3D1Zv7ttfk8LF81IUq16cHjhLTvJu4FA33AGWWjCpTnA";
-  const STARTER_HANDLES = ["vineerpasam", "ash_twtz", "sherifdeenolat2", "alfincodes", "itsvishaltwt", "neerajjj6785", "crypto__haris"];
+  const STARTER_HANDLES = ["vineerpasam", "ash_twtz", "sherifdeenolat2", "alfincodes", "itsvishaltwt", "neerajjj6785", "crypto__haris", "juliabrooks_2"];
   const COUNTRY_CODES = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
   const displayNames = new Intl.DisplayNames(["en"], { type: "region" });
   const COUNTRIES = COUNTRY_CODES.map(code => ({ code, name: displayNames.of(code) })).sort((a,b) => a.name.localeCompare(b.name));
@@ -301,5 +301,29 @@
     if (new TextEncoder().encode(json).length > MAX_BYTES) throw new Error("The resulting list exceeds 4 MB.");
     return { json, additions, title: `Add ${additions.length} account${additions.length === 1 ? "" : "s"} to ${listName}`, body: `## Proposed additions\n\n${sections.join("\n\n")}\n\n${text(notes, 2000) ? `## Notes and evidence limitations\n\n${text(notes, 2000)}\n\n` : ""}Prepared from locally recorded block history. Reasons and examples were supplied by the contributor; maintainer review is requested. A country preference alone is not a posting-behavior reason.\n`, editorUrl: target.editorUrl };
   }
-  globalThis.SlopCore = Object.freeze({ MAX_ACCOUNTS, MAX_BYTES, CATEGORIES, COUNTRIES, REGIONS, LOCATIONS, country, region, place, storeCountry, locationRule, countryMatches, eligible, automaticHandles, contribution, DEFAULT_SOURCE, RECOMMENDED_SETTINGS, DEFAULT_ACCOUNT_RULES, ACCOUNT_RULE_LIMITS, ruleMatch, DEFAULT_ABOUT_QUERY, sourceRepo, X_WEB_BEARER, DEFAULT_SETTINGS, handle, parseList, sourceUrl, settings, accounts, filterHandles, initialState, diff });
+  // Page scripts: after the extension is reloaded or updated, scripts already
+  // running in an open X tab lose their connection ("Extension context
+  // invalidated"). Say so plainly and offer a refresh, once per tab.
+  const STALE = "Slop Shield was updated. Refresh this X tab to keep using it.";
+  let staleShown = false;
+  function isStale(error) { return /context invalidated|Extension context|receiving end does not exist/i.test(String(error?.message || error)) || (typeof chrome !== "undefined" && chrome.runtime && !chrome.runtime.id); }
+  function showStale() {
+    if (staleShown || typeof document === "undefined" || !/^(www\.)?x\.com$/.test(location.hostname) || !document.body) return;
+    staleShown = true;
+    const host = document.createElement("slop-shield-stale"), shadow = host.attachShadow({ mode: "closed" });
+    const style = document.createElement("style");
+    style.textContent = ":host{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:14px;padding:11px 14px 11px 16px;border-radius:12px;background:#1b2216;border:1px solid #566842;color:#e6f0da;font:600 14px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;box-shadow:0 12px 40px #000a}button{font:inherit;border:0;border-radius:8px;padding:7px 12px;cursor:pointer}.go{background:#b8ed6c;color:#1c2a0e}.x{background:none;color:#9aa68d;padding:7px 4px}";
+    const text = document.createElement("span"); text.textContent = STALE;
+    const go = document.createElement("button"); go.className = "go"; go.textContent = "Refresh"; go.addEventListener("click", () => location.reload());
+    const close = document.createElement("button"); close.className = "x"; close.textContent = "✕"; close.setAttribute("aria-label", "Dismiss"); close.addEventListener("click", () => host.remove());
+    shadow.append(style, text, go, close); document.body.append(host);
+  }
+  async function runtimeSend(message) {
+    let response;
+    try { response = await chrome.runtime.sendMessage(message); }
+    catch (error) { if (isStale(error)) { showStale(); throw new Error(STALE); } throw error; }
+    if (response === undefined && isStale("")) { showStale(); throw new Error(STALE); }
+    return response;
+  }
+  globalThis.SlopCore = Object.freeze({ runtimeSend, isStale, MAX_ACCOUNTS, MAX_BYTES, CATEGORIES, COUNTRIES, REGIONS, LOCATIONS, country, region, place, storeCountry, locationRule, countryMatches, eligible, automaticHandles, contribution, DEFAULT_SOURCE, RECOMMENDED_SETTINGS, DEFAULT_ACCOUNT_RULES, ACCOUNT_RULE_LIMITS, ruleMatch, DEFAULT_ABOUT_QUERY, sourceRepo, X_WEB_BEARER, DEFAULT_SETTINGS, handle, parseList, sourceUrl, settings, accounts, filterHandles, initialState, diff });
 })();

@@ -26,4 +26,4 @@ To record blocks per X account, the extension identifies the signed-in handle fr
 
 Location rules can match explicit broad regions as well as countries. Region membership is visible in the picker tooltip and is used only as a filtering rule; the extension does not relabel a region-only observation as a specific country. Feed diagnostics inspect only accessible X tabs and display counts and extension status locally. They are not sent to GitHub or the developer.
 
-This policy describes version 1.4.1. Last updated December 25, 2026.
+This policy describes version 1.4.2. Last updated December 25, 2026.

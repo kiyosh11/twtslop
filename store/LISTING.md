@@ -1,17 +1,17 @@
-# Chrome Web Store: what to paste where
+﻿# Chrome Web Store: what to paste where
 
-Upload: `dist/slop-shield-1.4.1.zip`
+Upload: `dist/slop-shield-1.4.2.zip`
 
 ---
 
 ## Package / Store listing tab
 
-**Name** (comes from the manifest): `Slop Shield — a quieter X`
+**Name** (comes from the manifest): `Slop Shield â€” a quieter X`
 
 **Summary** (comes from the manifest description, max 132 characters):
 `Filter slop on X with shared GitHub lists, country and account rules, author badges, an allowlist, and optional auto-block.`
 
-**Category:** Social & Communication  **Language:** English
+**Category:** Social Networking (under Lifestyle)  **Language:** English
 
 **Description:**
 
@@ -19,21 +19,21 @@ Upload: `dist/slop-shield-1.4.1.zip`
 Slop Shield makes your X (Twitter) timeline quieter. Posts from accounts you don't want to see are collapsed, hidden, or highlighted, right in your feed.
 
 WHAT IT DOES
-• Shared lists: follow a public JSON list on GitHub (AI slop, engagement bait, spam) that syncs automatically, plus your own personal list.
-• Collapse, hide, or highlight: choose what happens to matching posts. Highlight keeps them visible with a short label saying why they matched.
-• Country and region rules: match on the "Account based in" and "Connected via" facts X shows in its own About this account panel. Lookups are lazy: only authors you actually scroll to are checked, saved results are reused for seven days, and checks slow down to respect X's limits.
-• Account rules (off by default): spot new accounts, default profile pictures, digit-heavy handles or names, very high following counts, and very high post counts, using facts X already sends with your feed. No extra requests.
-• Author badges: see an author's region (with flag), connected-via country, X's Automated label, list category, and a cautious "maybe AI?" hint next to their name.
-• Allowlist: accounts you allow are never hidden, collapsed, or auto-blocked.
-• Blocking that you control: a one-click Block button on filtered posts, or optional auto-block that you turn on yourself. Queues can be paused or stopped at any time, and every block is verified.
-• Posts caught: the popup shows how many posts were filtered and from which locations.
-• Contribute back: prepare a GitHub pull request for the shared list, with reasons and evidence.
+â€¢ Shared lists: follow a public JSON list on GitHub (AI slop, engagement bait, spam) that syncs automatically, plus your own personal list.
+â€¢ Collapse, hide, or highlight: choose what happens to matching posts. Highlight keeps them visible with a short label saying why they matched.
+â€¢ Country and region rules: match on the "Account based in" and "Connected via" facts X shows in its own About this account panel. Lookups are lazy: only authors you actually scroll to are checked, saved results are reused for seven days, and checks slow down to respect X's limits.
+â€¢ Account rules (off by default): spot new accounts, default profile pictures, digit-heavy handles or names, very high following counts, and very high post counts, using facts X already sends with your feed. No extra requests.
+â€¢ Author badges: see an author's region (with flag), connected-via country, X's Automated label, list category, and a cautious "maybe AI?" hint next to their name.
+â€¢ Allowlist: accounts you allow are never hidden, collapsed, or auto-blocked.
+â€¢ Blocking that you control: a one-click Block button on filtered posts, or optional auto-block that you turn on yourself. Queues can be paused or stopped at any time, and every block is verified.
+â€¢ Posts caught: the popup shows how many posts were filtered and from which locations.
+â€¢ Contribute back: prepare a GitHub pull request for the shared list, with reasons and evidence.
 
 PRIVATE BY DESIGN
-• No developer server, no analytics, no ads, no tracking.
-• Everything is stored locally in Chrome.
-• X requests use your existing X session in your own browser; no password, token, or cookie is stored or sent anywhere.
-• The only other request is downloading the public list you choose from GitHub.
+â€¢ No developer server, no analytics, no ads, no tracking.
+â€¢ Everything is stored locally in Chrome.
+â€¢ X requests use your existing X session in your own browser; no password, token, or cookie is stored or sent anywhere.
+â€¢ The only other request is downloading the public list you choose from GitHub.
 
 Auto-block is off by default and is never turned on without you.
 
@@ -42,7 +42,7 @@ Not affiliated with X Corp.
 
 **Store icon:** `extension/icons/128.png`
 
-**Screenshots:** upload `store/screenshots/slop-shield-1.png` … `slop-shield-4.png` (1280×800). Regenerate them from the live preview: `node store/preview/server.cjs`, then open http://localhost:8790/.
+**Screenshots:** upload `store/screenshots/slop-shield-1.png` â€¦ `slop-shield-4.png` (1280Ã—800). Regenerate them from the live preview: `node store/preview/server.cjs`, then open http://localhost:8790/.
 
 ---
 
@@ -61,7 +61,7 @@ Slop Shield filters posts on X (Twitter) from accounts matching the user's chose
   ```
 - **alarms**:
   ```
-  Schedules the automatic sync of the user's chosen GitHub list (every 1–24 hours, as the user sets it).
+  Schedules the automatic sync of the user's chosen GitHub list (every 1â€“24 hours, as the user sets it).
   ```
 - **Host permission: https://x.com/*, https://www.x.com/***:
   ```
@@ -87,7 +87,7 @@ Tick **Website content**: it reads post authors, the location facts X displays, 
 
 **Privacy policy URL:** `https://kiyosh11.github.io/twtslop/privacy.html`
 
-**Homepage URL** (Store listing → Additional fields): `https://kiyosh11.github.io/twtslop/`  
+**Homepage URL** (Store listing â†’ Additional fields): `https://kiyosh11.github.io/twtslop/`  
 **Support URL:** `https://github.com/kiyosh11/twtslop/issues`
 
 ---

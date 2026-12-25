@@ -4,7 +4,7 @@
   const C = globalThis.SlopCore;
   let active, sequence = 0, panel, lastUrl = location.href;
   async function send(message) {
-    const response = await chrome.runtime.sendMessage(message);
+    const response = await globalThis.SlopCore.runtimeSend(message);
     if (!response?.ok) throw new Error(response?.error || "Extension unavailable. Reload X to reconnect.");
     return response.data;
   }

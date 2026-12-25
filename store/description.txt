@@ -1,0 +1,22 @@
+Slop Shield makes your X (Twitter) timeline quieter. Posts from accounts you don't want to see are collapsed, hidden, or highlighted, right in your feed.
+
+WHAT IT DOES
+• Shared lists: follow a public JSON list on GitHub (AI slop, engagement bait, spam) that syncs automatically, plus your own personal list.
+• Collapse, hide, or highlight: choose what happens to matching posts. Highlight keeps them visible with a short label saying why they matched.
+• Country and region rules: match on the "Account based in" and "Connected via" facts X shows in its own About this account panel. Lookups are lazy: only authors you actually scroll to are checked, saved results are reused for seven days, and checks slow down to respect X's limits.
+• Account rules (off by default): spot new accounts, default profile pictures, digit-heavy handles or names, very high following counts, and very high post counts, using facts X already sends with your feed. No extra requests.
+• Author badges: see an author's region (with flag), connected-via country, X's Automated label, list category, and a cautious "maybe AI?" hint next to their name.
+• Allowlist: accounts you allow are never hidden, collapsed, or auto-blocked.
+• Blocking that you control: a one-click Block button on filtered posts, or optional auto-block that you turn on yourself. Queues can be paused or stopped at any time, and every block is verified.
+• Posts caught: the popup shows how many posts were filtered and from which locations.
+• Contribute back: prepare a GitHub pull request for the shared list, with reasons and evidence.
+
+PRIVATE BY DESIGN
+• No developer server, no analytics, no ads, no tracking.
+• Everything is stored locally in Chrome.
+• X requests use your existing X session in your own browser; no password, token, or cookie is stored or sent anywhere.
+• The only other request is downloading the public list you choose from GitHub.
+
+Auto-block is off by default and is never turned on without you.
+
+Not affiliated with X Corp.
