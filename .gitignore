@@ -1,0 +1,5 @@
+dist/
+.test-browser/
+node_modules/
+.npm-cache/
+*.log
