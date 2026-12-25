@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Slop Shield — a quieter X",
+  "version": "1.4.1",
+  "description": "Filter slop on X with shared GitHub lists, country and account rules, author badges, an allowlist, and optional auto-block.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://raw.githubusercontent.com/*",
+    "https://x.com/*",
+    "https://www.x.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Slop Shield",
+    "default_popup": "popup.html"
+  },
+  "options_page": "dashboard.html",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://www.x.com/*"
+      ],
+      "js": [
+        "core.js",
+        "icons.js",
+        "location.js",
+        "content.js",
+        "badges.js",
+        "country-detector.js",
+        "country-api.js",
+        "auto-block.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'"
+  }
+}

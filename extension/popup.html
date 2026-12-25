@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><title>Slop Shield</title><link rel="stylesheet" href="ui.css"></head>
+<body class="popup popup-refined">
+  <header class="popup-header">
+    <a class="brand" href="dashboard.html" id="popup-brand"><span class="brand-icon">s<span>↗</span></span><span class="brand-text"><span class="brand-name">slop<span class="brand-light">shield</span></span><small>QUIETER FEED</small></span></a>
+    <div class="popup-head-meta"><span class="popup-version" data-app-version>v</span><span class="popup-live"><i></i>LOCAL</span></div>
+  </header>
+
+  <section class="popup-welcome" id="popup-welcome" hidden aria-label="Recommended settings">
+    <strong>Start with recommended settings?</strong>
+    <ul>
+      <li>Filtering on · listed accounts’ posts collapse</li>
+      <li>Author badges on (region, AI, list)</li>
+      <li>List syncs daily</li>
+      <li>Auto-block stays off · country rules are up to you</li>
+    </ul>
+    <div class="popup-welcome-actions"><button type="button" class="button primary" id="popup-welcome-apply">Apply</button><button type="button" class="button" id="popup-welcome-skip">Skip</button></div>
+  </section>
+  <div class="popup-lead"><span class="eyebrow">YOUR FEED, RECLAIMED</span><h1>Less noise. <em>More signal.</em></h1></div>
+
+  <label class="popup-protection">
+    <span class="popup-protection-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9c-4.6-1-8-4.5-8-9V6z"/></svg></span>
+    <span class="popup-protection-copy"><strong id="popup-status">Filtering paused</strong><small id="popup-mode">Turn on for a quieter timeline.</small></span>
+    <input class="switch" type="checkbox" id="popup-enabled" aria-label="Enable feed filtering">
+  </label>
+
+  <section class="popup-caught" id="popup-caught" hidden aria-label="Posts caught">
+    <div class="popup-caught-head"><strong id="popup-caught-total">0</strong><span>posts caught</span></div>
+    <small id="popup-caught-since"></small>
+    <div class="popup-caught-grid" id="popup-caught-top"></div>
+  </section>
+
+  <div class="popup-mode-switch">
+    <div class="popup-section-label">MATCHING POSTS</div>
+    <div class="popup-segmented" role="group" aria-label="What happens to matching posts">
+      <button type="button" data-popup-mode="collapse">Collapse</button><button type="button" data-popup-mode="hide">Hide</button><button type="button" data-popup-mode="highlight">Highlight</button>
+    </div>
+  </div>
+
+  <section class="popup-quick" aria-label="Quick switches">
+    <div class="popup-section-label">QUICK SWITCHES</div>
+    <label class="popup-toggle" for="popup-country-enabled">
+      <span class="popup-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></svg></span>
+      <span class="popup-toggle-copy"><strong>Country rules</strong><small id="popup-country-detail">Choose countries in dashboard</small></span>
+      <input class="switch" id="popup-country-enabled" type="checkbox" aria-label="Enable country and region filtering">
+    </label>
+    <label class="popup-toggle" for="popup-auto-lookup">
+      <span class="popup-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 3.5v4h4"/><path d="M4 13a8 8 0 0 0 14.6 4.5M20 20.5v-4h-4"/></svg></span>
+      <span class="popup-toggle-copy"><strong>Auto-check authors</strong><small id="popup-lookup-detail">Turn on country rules first</small></span>
+      <input class="switch" id="popup-auto-lookup" type="checkbox" aria-label="Check unknown authors in background tabs">
+    </label>
+    <label class="popup-toggle" for="popup-auto-block">
+      <span class="popup-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span>
+      <span class="popup-toggle-copy"><strong>Auto-block matches</strong><small id="popup-auto-block-detail">Off · Block button on posts</small></span>
+      <input class="switch" id="popup-auto-block" type="checkbox" aria-label="Automatically block accounts that match your list or country rules">
+    </label>
+    <button type="button" class="popup-toggle popup-toggle-link" id="popup-rules">
+      <span class="popup-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.3 3.3-5 6.5-5s5.7 1.7 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 15c1.6.7 2.6 2.4 3 5"/></svg></span>
+      <span class="popup-toggle-copy"><strong>Account rules</strong><small id="popup-rules-detail">New accounts, default avatars…</small></span>
+      <span class="popup-toggle-arrow" aria-hidden="true">›</span>
+    </button>
+    <label class="popup-toggle" for="popup-badges">
+      <span class="popup-toggle-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9l-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg></span>
+      <span class="popup-toggle-copy"><strong>Author badges</strong><small id="popup-badges-detail">Region, AI and list labels</small></span>
+      <input class="switch" id="popup-badges" type="checkbox" aria-label="Show region and AI badges next to names">
+    </label>
+  </section>
+
+  <div class="popup-metrics">
+    <div><span>LIBRARY</span><strong id="popup-total">0</strong><small>accounts</small></div>
+    <div><span>READY</span><strong id="popup-ready">0</strong><small>to filter</small></div>
+    <div><span>BLOCKED</span><strong id="popup-blocked">0</strong><small>recorded</small></div>
+  </div>
+
+  <div class="popup-detail-line"><span><b id="popup-allowed">0</b> personal exceptions</span><span><b id="popup-detected">0</b> locations</span><span><b id="popup-hidden">0</b> hidden</span></div>
+
+  <div class="popup-source">
+    <span class="popup-source-icon" aria-hidden="true">⑂</span>
+    <div><strong id="popup-source-name">twtslop</strong><small><span class="popup-source-dot" id="popup-dot"></span><span id="popup-sync">Checking your list…</span></small></div>
+    <button class="text-button" id="popup-sync-button" aria-label="Sync GitHub list now">↻ Sync</button>
+  </div>
+
+  <div class="popup-queue" id="popup-queue" hidden><div><strong id="popup-queue-title">Auto-block queue</strong><small id="popup-queue-progress"></small></div><button class="button small danger" id="popup-stop-queue">Stop</button></div>
+
+  <p class="popup-notice" id="popup-notice" hidden>Connect a list or add an account to get started.</p>
+  <p id="popup-error" class="popup-error" role="status" hidden></p>
+
+  <button class="button primary popup-dashboard-button" id="open-dashboard">Open dashboard <span>↗</span></button>
+
+  <div class="popup-shortcuts"><button class="text-button" id="popup-countries">◎ Countries &amp; activity</button><span></span><button class="text-button" id="popup-history">⊘ Block history</button></div>
+  <footer class="popup-footer"><span>◇ LOCAL. PRIVATE. YOURS.</span><span>Less slop. More signal. <b>✳</b></span></footer>
+  <script src="core.js"></script><script src="popup.js" type="module"></script>
+</body></html>
