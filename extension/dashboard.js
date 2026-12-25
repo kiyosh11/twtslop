@@ -45,7 +45,7 @@ function ready(account) { return C.eligible(account, state); }
 function view(name) {
   for (const element of document.querySelectorAll(".view")) element.hidden = element.id !== `view-${name}`;
   for (const element of document.querySelectorAll(".nav-item")) { element.classList.toggle("active", element.dataset.view === name); element.setAttribute("aria-current", element.dataset.view === name ? "page" : "false"); }
-  const titles = { accounts: "Account library", sources: "Sources & sync", allowlist: "Allowlist", settings: "Preferences", countries: "Countries & activity", blocks: "Block history" };
+  const titles = { accounts: "Account library", sources: "Sources & sync", allowlist: "Allowlist", settings: "Preferences", countries: "Countries & activity", rules: "Account rules", blocks: "Block history" };
   $("breadcrumb").replaceChildren(document.createTextNode("Workspace "), node("span", "", "/"), document.createTextNode(` ${titles[name]}`));
 }
 async function update(message, notification) {
@@ -258,5 +258,5 @@ chrome.storage.onChanged.addListener((changes, area) => {
 state = await send({ type: "GET_STATE" }).catch(error => { toast(error.message, true); return state; });
 render();
 const initialView = location.hash.slice(1);
-if (["accounts", "sources", "allowlist", "settings", "countries", "blocks"].includes(initialView)) view(initialView);
+if (["accounts", "sources", "allowlist", "settings", "countries", "rules", "blocks"].includes(initialView)) view(initialView);
 await refreshBlockJob().catch(error => toast(error.message, true));

@@ -42,7 +42,7 @@ Not affiliated with X Corp.
 
 **Store icon:** `extension/icons/128.png`
 
-**Screenshots:** at least 1 is required, 1280×800 or 640×400 (PNG or JPEG). Suggested: a feed with badges and a collapsed card, the popup, the Account rules page, and the Countries page.
+**Screenshots:** upload `store/screenshots/slop-shield-1.png` … `slop-shield-4.png` (1280×800). Regenerate them from the live preview: `node store/preview/server.cjs`, then open http://localhost:8790/.
 
 ---
 
@@ -85,8 +85,10 @@ Tick **Website content**: it reads post authors, the location facts X displays, 
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose
 - I do not use or transfer user data to determine creditworthiness or for lending purposes
 
-**Privacy policy URL:** a public link to `PRIVACY.md`, for example
-`https://github.com/kiyosh11/twtslop/blob/main/PRIVACY.md` (it isn't in that repo yet; push it first).
+**Privacy policy URL:** `https://kiyosh11.github.io/twtslop/privacy.html`
+
+**Homepage URL** (Store listing → Additional fields): `https://kiyosh11.github.io/twtslop/`  
+**Support URL:** `https://github.com/kiyosh11/twtslop/issues`
 
 ---
 

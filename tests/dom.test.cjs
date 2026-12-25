@@ -47,12 +47,12 @@ async function dashboard(pageName = 'dashboard.html') {
 test('dashboard renders starter accounts, adds personal accounts, searches, and allowlists safely', async () => {
   const h = await dashboard();
   try {
-    assert.equal(h.$('stat-total').textContent, '6'); assert.equal(h.$('enabled').checked, false);
-    assert.equal(h.$('account-rows').children.length, 6);
+    assert.equal(h.$('stat-total').textContent, '7'); assert.equal(h.$('enabled').checked, false);
+    assert.equal(h.$('account-rows').children.length, 7);
     click(h.w, h.$('add-button')); await tick(); assert.equal(h.$('add-dialog').open, true);
     h.$('add-handle').value = '@Test_Account'; h.$('add-reason').value = '<img src=x onerror=alert(1)>';
     h.submit('add-form'); await tick();
-    assert.equal(h.$('add-dialog').open, false); assert.equal(h.$('stat-total').textContent, '7');
+    assert.equal(h.$('add-dialog').open, false); assert.equal(h.$('stat-total').textContent, '8');
     assert.equal(h.$('account-rows').querySelector('img'), null, 'Remote metadata must render as text');
     h.$('search').value = 'test_account'; h.$('search').dispatchEvent(new h.w.Event('input')); await tick();
     assert.equal(h.$('account-rows').children.length, 1);
@@ -115,7 +115,7 @@ test('automatic blocking after sync requires a separate opt-in', async () => {
 test('refined popup shows accurate source and counts, toggles filtering, syncs, and can stop a queue', async () => {
   const h = await dashboard('popup.html');
   try {
-    assert.equal(h.$('popup-total').textContent, '6'); assert.equal(h.$('popup-ready').textContent, '6');
+    assert.equal(h.$('popup-total').textContent, '7'); assert.equal(h.$('popup-ready').textContent, '7');
     assert.equal(h.$('popup-source-name').textContent, 'twtslop'); assert.equal(h.$('popup-enabled').checked, false);
     assert.equal(h.$('popup-country-enabled').disabled,true); assert.match(h.$('popup-country-detail').textContent,/Choose countries/);
     h.$('popup-enabled').checked = true; h.$('popup-enabled').dispatchEvent(new h.w.Event('change')); await tick();

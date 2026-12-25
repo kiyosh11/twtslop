@@ -42,12 +42,12 @@ test('settings validate types, categories, and sync intervals', () => {
 test('reports additions and removals by handle', () => {
   assert.deepEqual(C.diff([{ handle: 'a' }, { handle: 'b' }], [{ handle: 'b' }, { handle: 'c' }]), { added: 1, removed: 1 });
 });
-test('ships the six requested accounts with the exact default GitHub source, filtering off', () => {
+test('ships the starter accounts with the exact default GitHub source, filtering off', () => {
   const state = C.initialState();
   const file = require('../accounts.json');
   assert.equal(state.source, 'https://raw.githubusercontent.com/kiyosh11/twtslop/main/accounts.json');
   assert.equal(state.settings.enabled, false);
-  assert.equal(state.remote.accounts.length, 6);
+  assert.equal(state.remote.accounts.length, 7);
   assert.deepEqual(state.remote.accounts, C.parseList(file).accounts);
 });
 test('country names are canonicalized without mapping regions or cities into countries', () => {
