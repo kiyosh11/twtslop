@@ -18,7 +18,7 @@
   let enabled = true, frame = null, timer = null, fetchTimer = null;
 
   async function send(message) {
-    const response = await chrome.runtime.sendMessage(message);
+    const response = await globalThis.SlopCore.runtimeSend(message);
     if (!response?.ok) throw new Error(response?.error || "Extension unavailable.");
     return response.data;
   }

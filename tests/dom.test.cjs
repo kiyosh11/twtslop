@@ -47,12 +47,12 @@ async function dashboard(pageName = 'dashboard.html') {
 test('dashboard renders starter accounts, adds personal accounts, searches, and allowlists safely', async () => {
   const h = await dashboard();
   try {
-    assert.equal(h.$('stat-total').textContent, '7'); assert.equal(h.$('enabled').checked, false);
-    assert.equal(h.$('account-rows').children.length, 7);
+    assert.equal(h.$('stat-total').textContent, '8'); assert.equal(h.$('enabled').checked, false);
+    assert.equal(h.$('account-rows').children.length, 8);
     click(h.w, h.$('add-button')); await tick(); assert.equal(h.$('add-dialog').open, true);
     h.$('add-handle').value = '@Test_Account'; h.$('add-reason').value = '<img src=x onerror=alert(1)>';
     h.submit('add-form'); await tick();
-    assert.equal(h.$('add-dialog').open, false); assert.equal(h.$('stat-total').textContent, '8');
+    assert.equal(h.$('add-dialog').open, false); assert.equal(h.$('stat-total').textContent, '9');
     assert.equal(h.$('account-rows').querySelector('img'), null, 'Remote metadata must render as text');
     h.$('search').value = 'test_account'; h.$('search').dispatchEvent(new h.w.Event('input')); await tick();
     assert.equal(h.$('account-rows').children.length, 1);
@@ -115,7 +115,7 @@ test('automatic blocking after sync requires a separate opt-in', async () => {
 test('refined popup shows accurate source and counts, toggles filtering, syncs, and can stop a queue', async () => {
   const h = await dashboard('popup.html');
   try {
-    assert.equal(h.$('popup-total').textContent, '7'); assert.equal(h.$('popup-ready').textContent, '7');
+    assert.equal(h.$('popup-total').textContent, '8'); assert.equal(h.$('popup-ready').textContent, '8');
     assert.equal(h.$('popup-source-name').textContent, 'twtslop'); assert.equal(h.$('popup-enabled').checked, false);
     assert.equal(h.$('popup-country-enabled').disabled,true); assert.match(h.$('popup-country-detail').textContent,/Choose countries/);
     h.$('popup-enabled').checked = true; h.$('popup-enabled').dispatchEvent(new h.w.Event('change')); await tick();
@@ -673,4 +673,30 @@ test('popup shows posts caught with flags and one switch sets collapse/hide/high
     click(d.w, d.w.document.querySelector('[data-rule-mode="collapse"]')); await tick(80);
     assert.equal(d.local.state.settings.ruleMode, 'collapse');
   } finally { d.dom.window.close(); }
+});
+test('a stale tab (extension reloaded) shows a clear refresh prompt instead of "Extension context invalidated"', async () => {
+  const dom = new JSDOM(`<html><body><div id="feed"></div></body></html>`, { url: 'https://x.com/home', runScripts: 'outside-only', pretendToBeVisual: true });
+  const w = dom.window, shadows = new WeakMap();
+  const realAttach = w.Element.prototype.attachShadow;
+  w.Element.prototype.attachShadow = function (options) { const shadow = realAttach.call(this, options); shadows.set(this, shadow); return shadow; };
+  let stale = false;
+  w.chrome = { runtime: { id: 'ext', async sendMessage(message) {
+    if (stale) throw new Error('Extension context invalidated.');
+    if (message.type === 'GET_FILTER') return { ok: true, data: { enabled: true, mode: 'collapse', handles: ['blocked_demo'], autoBlockHandles: [] } };
+    return { ok: true, data: null };
+  }, onMessage: { addListener() {} } } };
+  const a = w.document.createElement('article'); a.dataset.testid = 'tweet';
+  a.innerHTML = `<div data-testid="User-Name"><a href="/blocked_demo">@blocked_demo</a><a href="/blocked_demo/status/1"><time>Now</time></a></div><div data-testid="tweetText">Post</div>`;
+  w.document.getElementById('feed').append(a);
+  try {
+    w.eval(source('core.js')); w.eval(source('content.js')); await tick(200);
+    const card = shadows.get(a.querySelector('slop-shield-card'));
+    stale = true;
+    click(w, [...card.querySelectorAll('button')].find(b => b.textContent === 'Always allow')); await tick(80);
+    assert.match(card.querySelector('.status').textContent, /Refresh this X tab/);
+    const bars = w.document.querySelectorAll('slop-shield-stale'); assert.equal(bars.length, 1, 'one refresh bar');
+    assert.ok([...shadows.get(bars[0]).querySelectorAll('button')].some(b => b.textContent === 'Refresh'));
+    click(w, [...card.querySelectorAll('button')].find(b => b.textContent === 'Always allow')); await tick(80);
+    assert.equal(w.document.querySelectorAll('slop-shield-stale').length, 1, 'never stacks');
+  } finally { dom.window.close(); }
 });

@@ -16,7 +16,7 @@
     return element.getAttribute("data-testid") === "unblock" || unblockLabel || (!blockLabel && !menu.querySelector('[data-testid="mute"]')) ? element : null;
   }
   async function send(message) {
-    const result = await chrome.runtime.sendMessage(message);
+    const result = await globalThis.SlopCore.runtimeSend(message);
     if (!result?.ok) throw new Error(result?.error || "Extension unavailable.");
     return result.data;
   }

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Slop Shield — a quieter X",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "Filter slop on X with shared GitHub lists, country and account rules, author badges, an allowlist, and optional auto-block.",
   "minimum_chrome_version": "120",
   "permissions": [

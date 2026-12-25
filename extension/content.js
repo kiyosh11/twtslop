@@ -2,7 +2,7 @@
   if (globalThis.__slopShieldLoaded) return;
   globalThis.__slopShieldLoaded = true;
   const C = globalThis.SlopCore;
-  const SCRIPT_VERSION = "1.4.1";
+  const SCRIPT_VERSION = "1.4.2";
   const POST = 'article[data-testid="tweet"], [role="article"][data-testid="tweet"]';
   const AUTHOR = '[data-testid="User-Name"], [data-testid="UserName"]';
   const EMBEDDED = '[data-testid="tweetText"], [data-testid="quoteTweet"], [data-testid="card.wrapper"], [role="link"]:not(a)';
@@ -36,7 +36,7 @@
     }, 1200);
   }
   const send = async message => {
-    const response = await chrome.runtime.sendMessage(message);
+    const response = await globalThis.SlopCore.runtimeSend(message);
     if (!response?.ok) throw new Error(response?.error || "Extension unavailable. Reload X to reconnect.");
     return response.data;
   };

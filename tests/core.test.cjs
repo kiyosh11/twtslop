@@ -47,7 +47,7 @@ test('ships the starter accounts with the exact default GitHub source, filtering
   const file = require('../accounts.json');
   assert.equal(state.source, 'https://raw.githubusercontent.com/kiyosh11/twtslop/main/accounts.json');
   assert.equal(state.settings.enabled, false);
-  assert.equal(state.remote.accounts.length, 7);
+  assert.equal(state.remote.accounts.length, 8);
   assert.deepEqual(state.remote.accounts, C.parseList(file).accounts);
 });
 test('country names are canonicalized without mapping regions or cities into countries', () => {

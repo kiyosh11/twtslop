@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Slop Shield promo tiles</title>
+<style>
+:root{--bg:#10120f;--lime:#b8ed6c;--text:#f2f3ec}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;overflow:hidden}
+.tile{position:relative;overflow:hidden;background:radial-gradient(ellipse at 88% 0,#33441f 0,transparent 60%),radial-gradient(ellipse at 0 100%,#1c2615 0,transparent 55%),var(--bg)}
+.small{width:440px;height:280px;padding:30px 32px}
+.marquee{width:1400px;height:560px;padding:78px 90px;display:flex;align-items:center;gap:70px}
+.mark{display:flex;align-items:center;gap:12px;font-weight:750;letter-spacing:-.8px}
+.mark i{background:var(--lime);color:#18210d;font-style:normal;text-align:center;font-weight:800;letter-spacing:-2px;border-radius:10px 10px 14px 14px}
+.mark b{font-weight:400;color:#c3c9b8}
+.small .mark{font-size:22px}.small .mark i{width:36px;height:38px;font-size:31px;line-height:33px}
+.small h1{font-size:42px;line-height:1.02;letter-spacing:-1.8px;margin:26px 0 12px;font-weight:650}
+.small p{margin:0;font-size:15px;color:#b4bea7}
+h1 em{font-family:Georgia,serif;font-weight:400;color:var(--lime)}
+.pills{display:flex;gap:7px;flex-wrap:wrap}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #47592f;background:#1d2418;color:#dff4c6;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}
+.pill svg{color:var(--lime)}
+.small .pills{position:absolute;left:32px;bottom:28px}
+.marquee .copy{flex:1}.marquee .mark{font-size:30px}.marquee .mark i{width:48px;height:50px;font-size:42px;line-height:44px}
+.marquee h1{font-size:80px;line-height:1;letter-spacing:-3.4px;margin:34px 0 18px;font-weight:650}
+.marquee p{margin:0 0 30px;font-size:22px;color:#b4bea7;max-width:560px}
+.marquee .pill{font-size:16px;padding:8px 15px}
+.shot{width:520px;flex:none;border-radius:14px;overflow:hidden;border:1px solid #3a4430;box-shadow:0 30px 90px #000c}.shot img{display:block;width:100%}
+body.one .tile:not(.on){display:none}
+</style></head><body>
+<div class="tile small" data-tile="small">
+  <div class="mark"><i>s</i><span>slop<b>shield</b></span></div>
+  <h1>A quieter <em>X.</em></h1>
+  <p>Collapse, hide or highlight slop.</p>
+  <div class="pills"><span class="pill">Lists</span><span class="pill">Rules</span><span class="pill">Badges</span><span class="pill">Private</span></div>
+</div>
+<div class="tile marquee" data-tile="marquee">
+  <div class="copy"><div class="mark"><i>s</i><span>slop<b>shield</b></span></div>
+    <h1>Less noise.<br><em>More signal.</em></h1>
+    <p>Collapse, hide or highlight slop on X with shared lists, your own rules and author badges. Everything stays in your browser.</p>
+    <div class="pills"><span class="pill">Shared lists</span><span class="pill">Account rules</span><span class="pill">Author badges</span><span class="pill">Allowlist</span></div></div>
+  <div class="shot"><img src="../screenshots/slop-shield-3.png" alt=""></div>
+</div>
+<script>const t=new URLSearchParams(location.search).get("tile");if(t){document.body.classList.add("one");document.querySelector(`[data-tile="${t}"]`)?.classList.add("on");}</script>
+</body></html>
