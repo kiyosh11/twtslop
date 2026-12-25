@@ -1,0 +1,13 @@
+{
+  "name": "slop-shield",
+  "version": "1.4.1",
+  "private": true,
+  "description": "A local-first Chrome extension for a quieter X feed.",
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/background.test.cjs tests/blocking.test.cjs tests/dom.test.cjs",
+    "test:dom": "node --test tests/dom.test.cjs",
+    "check": "node scripts/check.cjs",
+    "package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1"
+  },
+  "devDependencies": { "jsdom": "26.1.0" }
+}

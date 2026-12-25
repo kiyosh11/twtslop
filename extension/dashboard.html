@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark"><title>Slop Shield · Your feed, reclaimed.</title>
+  <link rel="icon" href="icons/32.png"><link rel="stylesheet" href="ui.css">
+</head>
+<body class="dashboard">
+  <aside class="sidebar">
+    <a class="brand" href="dashboard.html"><span class="brand-icon">s<span>↗</span></span><span>slop<span class="brand-light">shield</span><small>LESS NOISE. MORE SIGNAL.</small></span></a>
+    <div class="workspace-label">YOUR WORKSPACE</div>
+    <nav aria-label="Main navigation">
+      <button class="nav-item active" data-view="accounts"><span>◫</span> Account library <span class="nav-count" id="nav-count">0</span></button>
+      <button class="nav-item" data-view="sources"><span>↻</span> Sources & sync <span class="dot" id="source-dot"></span></button>
+      <button class="nav-item" data-view="allowlist"><span>♡</span> Allowlist</button>
+      <button class="nav-item" data-view="countries"><span>◎</span> Countries & activity</button>
+      <button class="nav-item" data-view="rules"><span>⚑</span> Account rules <span class="nav-count" id="rules-count" hidden>0</span></button>
+      <button class="nav-item" data-view="blocks"><span>⊘</span> Block history</button>
+      <button class="nav-item" data-view="settings"><span>⚙</span> Preferences</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="local-note"><span class="tiny-shield">◇</span><strong>Local. Private. Yours.</strong><p>No account, no analytics.<br>Your settings stay in this browser.</p></div>
+      <a href="https://x.com" target="_blank" rel="noreferrer" class="external">Open X <span>↗</span></a>
+      <span class="version">SLOP SHIELD <b data-app-version>v</b></span>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><span id="breadcrumb">Workspace <span>/</span> Account library</span><span class="top-tag"><span></span> BUILT FOR A BETTER FEED</span></header>
+    <div class="page-content">
+      <section class="hero">
+        <div><div class="eyebrow">TAKE BACK YOUR TIMELINE</div><h1>Your feed, <em>reclaimed.</em></h1><p>A little less slop. A lot more of what you came for.</p></div>
+        <label class="protection-pill"><span class="status-dot" id="protection-dot"></span><span id="protection-label">Filtering paused</span><input type="checkbox" id="enabled" class="switch" aria-label="Enable feed filtering"></label>
+      </section>
+      <section class="stats" aria-label="Account statistics">
+        <article class="stat"><span>ACCOUNTS IN LIBRARY <span>↗</span></span><strong id="stat-total">0</strong><small>Across your connected lists</small></article>
+        <article class="stat"><span>READY TO FILTER <span>◇</span></span><strong id="stat-filtered">0</strong><small>After categories & exceptions</small></article>
+        <article class="stat"><span>PERSONAL EXCEPTIONS <span>♡</span></span><strong id="stat-allowed">0</strong><small>Your allowlist always comes first</small></article>
+        <article class="stat"><span>LAST SYNC <span>↻</span></span><strong class="sync-stat" id="stat-sync">Not yet</strong><small id="stat-sync-detail">Connect a GitHub list to begin</small></article>
+      </section>
+      <section id="view-accounts" class="view">
+        <div class="section-heading"><div><h2>Account library <span id="library-count" class="count">0</span></h2><p>Your lists, your call. Choose what to filter or block.</p></div><div class="actions"><button class="button" id="auto-block-list">Auto-block list ↗</button><button class="button" id="import-button">↓ Import JSON</button><button class="button primary" id="add-button">＋ Add account</button></div></div>
+        <section class="panel auto-block-panel" id="auto-block-panel" hidden aria-label="Auto-block queue"><div><div class="panel-label">AUTO-BLOCK QUEUE</div><h3 id="auto-block-title">No active queue</h3><p id="auto-block-progress"></p><p id="auto-block-message" role="status"></p></div><div class="actions"><button class="button" id="pause-auto-block">Pause</button><button class="button primary" id="resume-auto-block">Resume</button><button class="button danger" id="stop-auto-block">Stop</button></div></section>
+        <div class="library-panel">
+          <div class="library-toolbar"><div class="tabs" role="group" aria-label="List source"><button class="tab active" data-source="all">All accounts</button><button class="tab" data-source="github">GitHub lists</button><button class="tab" data-source="personal">Personal list</button></div><button class="text-button" id="export-button">Export list ↗</button></div>
+          <div class="filters"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search handles or reasons…" aria-label="Search accounts"><kbd>/</kbd></label><select id="category-filter" aria-label="Filter category"><option value="all">All categories</option><option value="ai-slop">AI slop</option><option value="engagement-bait">Engagement bait</option><option value="spam">Spam</option><option value="other">Other</option></select><select id="status-filter" aria-label="Filter status"><option value="all">All statuses</option><option value="filtered">Included in filter</option><option value="allowed">Allowlisted</option></select></div>
+          <div id="selection-bar" class="selection-bar" hidden><span id="selection-count"></span><div><button class="text-button" id="clear-selection">Clear</button><button class="button small" id="review-selected">Review on X ↗</button><button class="button small primary" id="auto-block-selected">Auto-block selected ↗</button></div></div>
+          <div class="table-scroll"><table><thead><tr><th class="check-cell"><input id="select-all" type="checkbox" aria-label="Select visible accounts"></th><th>ACCOUNT</th><th>CATEGORY</th><th>SOURCE</th><th>STATUS</th><th class="right">ACTIONS</th></tr></thead><tbody id="account-rows"></tbody></table></div>
+          <div id="empty-state" class="empty-state" hidden><span class="empty-icon">◈</span><h3 id="empty-title">A quieter feed starts here.</h3><p id="empty-description">Connect a GitHub JSON list, import a file, or try the fictional example list.</p><button class="button primary" id="connect-shortcut">Connect a list ↗</button><button class="button" id="load-example">Try example list</button></div>
+          <div class="table-footer"><span id="table-summary">0 accounts</span><div><button class="text-button" id="previous-page" aria-label="Previous page">← Previous</button><span id="page-label">1 / 1</span><button class="text-button" id="next-page" aria-label="Next page">Next →</button></div></div>
+        </div>
+        <div class="bottom-note"><span>◇</span><p><strong>Filtering is local. Blocking changes your X account.</strong> “Block on X” opens a manual review. “Auto-block” confirms blocks for the chosen queue, skips exceptions, and pauses on errors. You can pause or stop it here.</p><span class="note-arrow">↗</span></div>
+      </section>
+      <section id="view-sources" class="view" hidden>
+        <div class="section-heading"><div><h2>Sources & sync</h2><p>A shared list. Always under your control.</p></div><button class="button" id="sync-button">↻ Sync now</button></div>
+        <div class="settings-grid"><section class="panel"><div class="panel-label">GITHUB CONNECTION</div><h3>Good lists make better feeds.</h3><p>Connect a public GitHub JSON file. Automatic sync updates your cached list, including removals. Your personal accounts and allowlist stay yours.</p><form id="source-form"><label for="source-url">GitHub JSON URL</label><input id="source-url" type="url" placeholder="https://github.com/owner/repo/blob/main/accounts.json" required><small>GitHub file links and raw.githubusercontent.com URLs are supported.</small><div class="actions"><button class="button primary" type="submit">Save & sync ↗</button><button class="button danger" id="disconnect-button" type="button">Disconnect</button></div></form></section>
+        <section class="panel"><div class="panel-label">CONNECTION STATUS</div><h3 id="source-name">No list connected</h3><dl class="details"><dt>Accounts from GitHub</dt><dd id="source-count">0</dd><dt>Last successful sync</dt><dd id="source-success">Never</dd><dt>Last list changes</dt><dd id="source-changes">—</dd><dt>Schedule</dt><dd id="source-schedule">Every 24 hours</dd></dl><p id="sync-error" class="inline-error" role="status" hidden></p><p class="subtle">If sync fails, the last valid list keeps working. Automatic blocking after updates is off by default. Enable it below to apply blocks on X.</p></section></div>
+        <section class="panel auto-block-settings"><div class="panel-label">OPTIONAL AUTOMATION</div><div class="setting-line"><div><h3>Auto-block after list updates</h3><p>Automatically open an X tab and block eligible accounts from your list. Allowlisted accounts and disabled categories are skipped. Previously verified blocks are remembered per signed-in account.</p></div><input class="switch" type="checkbox" id="auto-block-sync" aria-label="Auto-block after list updates"></div><small>Off by default. Blocks are confirmed automatically when enabled. Keep the X tab open and signed in. Each batch contains up to 1,000 accounts; failures pause the queue. Stop disables this option.</small></section>
+        <section class="panel schema-panel"><div><div class="panel-label">OPEN FORMAT</div><h3>Just JSON. No lock-in.</h3><p>Use plain handles or account objects with reasons and categories. No code is downloaded or executed.</p><a class="text-link" href="examples/accounts.json" download>Download example JSON ↓</a></div><pre><code>{
+  "version": 1,
+  "name": "My community list",
+  "accounts": [
+    {
+      "handle": "example_handle",
+      "category": "ai-slop",
+      "reason": "Explain why this account is listed"
+    }
+  ]
+}</code></pre></section>
+      </section>
+      <section id="view-allowlist" class="view" hidden><div class="section-heading"><div><h2>Your allowlist</h2><p>Keep the accounts you like, even when a list includes them.</p></div></div><section class="panel"><form id="allow-form" class="inline-form"><label for="allow-handle">Always allow an account</label><div><input id="allow-handle" placeholder="@handle" maxlength="16" required><button class="button primary">Add exception</button></div></form><div id="allowlist-rows" class="allowlist-rows"></div></section></section>
+      <section id="view-settings" class="view" hidden><div class="section-heading"><div><h2>Make it your own.</h2><p>A few simple controls for a feed that feels like yours.</p></div><div class="actions"><button class="button" id="apply-recommended" type="button" title="Filtering on, collapse posts, author badges on, daily sync. Auto-block stays off; country rules are not changed.">Apply recommended settings</button></div></div><div class="settings-grid"><section class="panel"><div class="panel-label">FEED BEHAVIOR</div><h3>How should filtered posts look?</h3><label class="radio-card"><input type="radio" name="mode" value="collapse"><span><strong>Collapse posts</strong><small>Leave a small placeholder. Reveal a post or allow an account.</small></span></label><label class="radio-card"><input type="radio" name="mode" value="hide"><span><strong>Hide posts completely</strong><small>Remove matching posts from view. Pause filtering to see them.</small></span></label><label class="radio-card"><input type="radio" name="mode" value="highlight"><span><strong>Highlight posts</strong><small>Keep posts visible with a label saying why they matched.</small></span></label><h3 class="spaced">Categories to filter</h3><div id="category-settings" class="category-settings"></div><small>Unchecked categories remain visible. Accounts you add use their selected category.</small></section><section class="panel"><div class="panel-label">STAY UP TO DATE</div><div class="setting-line"><div><h3>Automatic GitHub sync</h3><p>Refresh while Chrome is running.</p></div><input class="switch" type="checkbox" id="auto-sync" aria-label="Automatic GitHub sync"></div><label for="sync-hours">Check for updates</label><select id="sync-hours"><option value="1">Every hour</option><option value="6">Every 6 hours</option><option value="12">Every 12 hours</option><option value="24">Every 24 hours</option></select><hr><div class="panel-label">YOUR DATA</div><p>Lists and settings live in Chrome’s local extension storage. Only your configured GitHub list is fetched. No telemetry, X credentials, cookies, or browsing history are sent to us.</p><button class="button danger" id="clear-local">Clear personal list</button><p class="subtle">This removes manually added and imported accounts. GitHub lists and exceptions are kept.</p></section></div></section>
+      <section id="view-countries" class="view" hidden>
+        <div class="section-heading"><div><h2>Countries & activity</h2><p>Use the country X displays. Keep unknown locations visible.</p></div><div class="actions"><span id="country-state-pill" class="state-pill off" role="status"><i></i><b>RULES OFF</b></span><button class="button" id="country-manage-queue">Manage block queue ↗</button></div></div>
+        <div class="activity-stats"><article><span>LOCATION DETECTED</span><strong id="country-detected-count">0</strong></article><article><span>LOCATION MATCHES</span><strong id="country-match-count">0</strong></article><article><span>HIDDEN POSTS RECORDED</span><strong id="country-hidden-count">0</strong></article><article><span>COLLAPSED POSTS RECORDED</span><strong id="country-collapsed-count">0</strong></article></div>
+        <div class="settings-grid country-settings-grid"><section class="panel"><form id="country-form">
+          <div class="panel-label">YOUR COUNTRY RULES</div>
+          <label class="country-master" for="country-enabled">
+            <span class="country-master-copy">
+              <span class="panel-label">LOCATION FILTER</span>
+              <strong>Filter posts by country</strong>
+              <small>Reads X’s <em>Account based in</em> field. Unknown locations stay visible until checked.</small>
+            </span>
+            <input class="switch" id="country-enabled" type="checkbox" aria-label="Filter posts by country">
+          </label>
+          <p id="country-rule-status" class="rule-status" role="status"></p>
+          <label for="country-search">Find a country or region</label>
+          <input id="country-search" type="search" placeholder="Search countries or regions, e.g. South Asia…">
+          <div id="country-picker" class="country-picker"></div>
+          <p id="country-choice-summary" class="subtle">No countries or regions selected.</p>
+          <p class="subtle">Region rules match the exact X label and their listed countries. Hover a REGION choice to see its membership. Selecting India alone does not match a broad South Asia observation.</p>
+          <div class="field-row">
+            <div><strong>Matching posts</strong><small>Hide removes them; collapse leaves a placeholder card; highlight keeps them visible with a label.</small></div>
+            <div class="segmented" role="group" aria-label="Matching posts behavior">
+              <button type="button" data-country-mode="hide" aria-pressed="true">Hide</button>
+              <button type="button" data-country-mode="collapse" aria-pressed="false">Collapse</button>
+              <button type="button" data-country-mode="highlight" aria-pressed="false">Highlight</button>
+            </div>
+            <select id="country-post-mode" hidden><option value="hide">Hide completely</option><option value="collapse">Collapse with a placeholder</option><option value="highlight">Highlight</option></select>
+          </div>
+          <div class="panel-label country-sub-label">MATCH USING</div>
+          <label class="switch-row" for="country-source-account">
+            <span><strong>Account based in</strong><small>X's account location field</small></span>
+            <input class="switch" id="country-source-account" type="checkbox" checked>
+          </label>
+          <label class="switch-row" for="country-source-connected">
+            <span><strong>Connected via</strong><small>The app store country shown by X</small></span>
+            <input class="switch" id="country-source-connected" type="checkbox">
+          </label>
+          <div class="field-row" id="country-match-mode-row" hidden>
+            <div><strong>If both are shown</strong><small>Require either field, or both fields.</small></div>
+            <div class="segmented" role="group" aria-label="Location field match mode">
+              <button type="button" data-country-match="any" aria-pressed="true">Either</button>
+              <button type="button" data-country-match="all" aria-pressed="false">Both</button>
+            </div>
+            <select id="country-match-mode" hidden><option value="any">Either</option><option value="all">Both</option></select>
+          </div>
+          <label class="switch-row" for="country-include-inaccurate">
+            <span><strong>Include accuracy-flagged locations</strong><small>Also match when X says the country may not be accurate.</small></span>
+            <input class="switch" id="country-include-inaccurate" type="checkbox">
+          </label>
+          <div class="field-row">
+            <div><strong>When an account matches</strong><small>Choose what happens after a location is detected.</small></div>
+            <select id="country-action" aria-label="When an account matches"><option value="prompt">Prompt me to auto-block, or open the profile</option><option value="profile">Show profile links for manual blocking</option><option value="auto">Automatically block matching accounts</option></select>
+          </div>
+          <label class="switch-row" for="country-auto-lookup">
+            <span><strong>Check unknown authors automatically</strong><small>Uses X’s About this account API with your signed-in session. Rate-limited and never guesses.</small></span>
+            <input class="switch" id="country-auto-lookup" type="checkbox">
+          </label>
+          <div class="actions country-actions"><button class="button primary" type="submit">Apply country &amp; region rules</button><button class="button" id="country-stop-lookups" type="button">Stop location checks</button></div>
+        </form><button class="button" id="country-check-tabs" type="button">Check open X tabs</button><pre id="country-tab-status" class="tab-diagnostics" role="status" hidden></pre></section><section class="panel"><div class="panel-label">WHERE THE LOCATION COMES FROM</div><h3>About this account</h3><p>Slop Shield reads the explicitly labelled <strong>Account based in</strong> and <strong>Connected via</strong> values from X’s About this account response. Choose which fields count and whether either or both must match. A typed profile location, language, flag, or display name is never used.</p><p>Country rules use observations from the last seven days. Choose region labels such as South Asia, Africa, Europe, and Oceania to match region observations too. Unknown and expired values stay visible. Accuracy-flagged values stay visible unless you enable the option to include them. X infers this field from aggregated IP addresses; it is not proof of nationality or current location.</p><a class="text-link" href="https://help.x.com/en/managing-your-account/how-to-change-country-settings" target="_blank" rel="noreferrer">How X describes this field ↗</a><hr><form id="country-check-form"><label for="country-check-handle">Check one account now</label><div class="inline-action"><input id="country-check-handle" placeholder="@handle" maxlength="16" required><button class="button">Open & check ↗</button></div></form><p class="subtle">This opens the profile’s public About panel. English X labels are supported. If a control is unavailable, open Joined yourself; the extension will capture the field when visible.</p></section></div>
+        <div class="section-heading activity-heading"><div><h2>Detected & hidden accounts</h2><p>Local observations from posts you viewed. Hidden and collapsed counts are separate from account blocks.</p></div><div class="actions"><button class="button" id="country-check-all" type="button">Check all unknown ↗</button><button class="button primary" id="country-block-selected">Auto-block selected matches ↗</button></div></div>
+        <div class="library-panel"><div class="filters"><label class="search"><input id="activity-search" type="search" placeholder="Search handles or countries…" aria-label="Search detected accounts"></label><select id="activity-status" aria-label="Filter activity"><option value="all">All observed</option><option value="detected">Location detected</option><option value="matched">Country matches</option><option value="hidden">Posts hidden</option><option value="collapsed">Posts collapsed</option><option value="unknown">Location unknown</option></select></div><div class="table-scroll"><table><thead><tr><th><input id="activity-select-all" type="checkbox" aria-label="Select visible detected accounts"></th><th>ACCOUNT</th><th>X LOCATION</th><th>FILTERING</th><th>ACTIONS</th></tr></thead><tbody id="activity-rows"></tbody></table></div><p id="activity-empty" class="activity-empty">Browse X to record authors, then open an account’s Joined date or check its location here.</p><div class="table-footer"><span id="activity-summary">0 accounts</span><div><button class="text-button" id="activity-previous">← Previous</button><button class="text-button" id="activity-next">Next →</button></div></div></div>
+      </section>
+      <section id="view-rules" class="view" hidden>
+        <div class="section-heading"><div><h2>Account rules</h2><p>Spot throwaway and bot-like accounts from facts X already shows in your feed. Turn on as many as you like; each rule matches on its own.</p></div></div>
+        <section class="panel rules-panel">
+          <div class="field-row"><div><strong>Matching posts</strong><small>Highlight keeps posts visible with a label saying which rule matched.</small></div>
+            <div class="segmented" role="group" aria-label="Posts matching account rules"><button type="button" data-rule-mode="highlight">Highlight</button><button type="button" data-rule-mode="collapse">Collapse</button><button type="button" data-rule-mode="hide">Hide</button></div></div>
+          <div id="rules-list" class="rules-list"></div>
+          <p class="subtle">Rules use the join date, counts and avatar that X sends with the posts you load, so they make no extra requests and cannot hit X's rate limit. Allowlisted accounts are never matched. Account rules never auto-block.</p>
+        </section>
+      </section>
+      <section id="view-blocks" class="view" hidden><div class="section-heading"><div><h2>Recorded block history</h2><p>Blocks verified by this extension, grouped by your signed-in X account.</p></div><div class="actions"><button class="button" id="export-blocks">Export history ↓</button><button class="button primary" id="prepare-pr">Prepare PR from selected ↗</button></div></div><section class="panel block-history-note"><p>These are recorded observations, not a complete import of your X block list. A block may have changed since it was checked. Opening a profile and showing its Unblock menu records an existing block too.</p></section><div class="library-panel"><div class="filters"><label class="search"><input id="blocks-search" type="search" placeholder="Search blocked handles or your X account…" aria-label="Search block history"></label><select id="blocks-owner" aria-label="Filter block history by X account"><option value="all">All X accounts</option></select></div><div class="table-scroll"><table><thead><tr><th><input id="blocks-select-all" type="checkbox" aria-label="Select visible blocked accounts"></th><th>BLOCKED ACCOUNT</th><th>YOUR X ACCOUNT</th><th>VERIFICATION</th><th>RECORDED</th><th>PROFILE</th></tr></thead><tbody id="blocks-rows"></tbody></table></div><p id="blocks-empty" class="activity-empty">No recorded blocks yet. Completed auto-blocks and observed Unblock actions will appear here.</p><div class="table-footer"><span id="blocks-summary">0 recorded blocks</span><div><button class="text-button" id="blocks-previous">← Previous</button><button class="text-button" id="blocks-next">Next →</button></div></div></div></section>
+      <footer class="page-footer"><span>LESS SCROLLING PAST. MORE WORTH STOPPING FOR.</span><span>Made for your corner of the internet. <span class="lime">✳</span></span></footer>
+    </div>
+  </main>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <dialog id="add-dialog"><form id="add-form"><div class="dialog-head"><h2>Add an account</h2><button type="button" class="icon-button" id="close-dialog" aria-label="Close">×</button></div><p>Add to your personal filter list.</p><label for="add-handle">X handle</label><input id="add-handle" placeholder="@handle" maxlength="16" pattern="@?[A-Za-z0-9_]{1,15}" title="1–15 letters, numbers, or underscores; an @ prefix is optional" required><label for="add-category">Category</label><select id="add-category"><option value="ai-slop">AI slop</option><option value="engagement-bait">Engagement bait</option><option value="spam">Spam</option><option value="other">Other</option></select><label for="add-reason">Reason <span class="subtle">(optional)</span></label><textarea id="add-reason" maxlength="300" rows="3" placeholder="Why is this account on your list?"></textarea><button class="button primary full" type="submit">Add to personal list</button></form></dialog>
+  <dialog id="confirm-dialog"><form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-description"></p><div class="actions"><button class="button" value="cancel">Cancel</button><button class="button primary" value="confirm" id="confirm-action">Continue</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="country-confirm-dialog"><form method="dialog"><h2 id="country-confirm-title"></h2><p id="country-confirm-copy"></p><div class="actions"><button class="button" value="cancel">Cancel</button><button class="button primary" value="confirm">Continue</button></div></form></dialog>
+  <dialog id="pr-dialog" class="pr-dialog"><div class="dialog-head"><h2>Prepare a list contribution</h2><button id="pr-close" class="icon-button" aria-label="Close PR preparation">×</button></div><p>Provide a posting-behavior reason and public examples for each account. A personal country preference is not a reason to label an account as slop.</p><form id="pr-form"><div id="pr-entries"></div><label for="pr-notes">Notes / evidence limitations</label><textarea id="pr-notes" rows="2" maxlength="2000" placeholder="Explain any limitation when fewer than two examples are available."></textarea><button class="button primary full" type="submit">Build proposal from the latest GitHub list</button></form><p id="pr-error" class="inline-error" role="status" hidden></p><section id="pr-result" hidden><h3>Ready to propose on GitHub</h3><ol><li>Copy the updated JSON and open GitHub’s editor.</li><li>Replace the file contents and commit to a <strong>new branch</strong>, or a fork if GitHub prompts you.</li><li>Choose <strong>Propose changes / Create pull request</strong> in GitHub and paste the PR description below. Leave it for maintainer review.</li></ol><label for="pr-json">Updated accounts.json</label><textarea id="pr-json" rows="7" readonly></textarea><div class="actions"><button class="button" id="pr-copy-json">Copy updated JSON</button><a class="button primary" id="pr-editor" href="https://github.com/" target="_blank" rel="noreferrer">Open GitHub editor ↗</a></div><label for="pr-body">PR description with evidence</label><textarea id="pr-body" rows="6" readonly></textarea><button class="button" id="pr-copy-body">Copy PR description</button><p class="subtle">Nothing is published by this dialog. GitHub sign-in, branch creation, and final PR submission happen on GitHub. No GitHub token is stored here.</p></section></dialog>
+  <script src="core.js"></script><script src="dashboard.js" type="module"></script><script src="activity-ui.js" type="module"></script><script src="rules-ui.js" type="module"></script>
+</body>
+</html>

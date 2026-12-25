@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "name": "Slop Shield — example list",
+  "description": "Fictional demonstration entries, not a curated list of real accounts. Replace these handles with accounts you have reviewed before using or publishing.",
+  "accounts": [
+    { "handle": "ss_demo_ai_01", "name": "Example: AI image feed", "category": "ai-slop", "reason": "DEMO: repetitive generated image posts with misleading captions." },
+    { "handle": "ss_demo_ai_02", "name": "Example: Content farm", "category": "ai-slop", "reason": "DEMO: high-volume generated articles with no original reporting." },
+    { "handle": "ss_demo_ai_03", "name": "Example: Reply generator", "category": "ai-slop", "reason": "DEMO: generic generated replies unrelated to the original post." },
+    { "handle": "ss_demo_bait_01", "name": "Example: Rage bait", "category": "engagement-bait", "reason": "DEMO: recycled outrage posts intended to solicit replies." },
+    { "handle": "ss_demo_bait_02", "name": "Example: Engagement loop", "category": "engagement-bait", "reason": "DEMO: repetitive like-and-repost prompts." },
+    { "handle": "ss_demo_spam_01", "name": "Example: Link spam", "category": "spam", "reason": "DEMO: repeated unsolicited promotional links." },
+    { "handle": "ss_demo_spam_02", "name": "Example: Copy-paste feed", "category": "spam", "reason": "DEMO: duplicated promotional posts across unrelated conversations." },
+    { "handle": "ss_demo_misc_01", "name": "Example: Personal choice", "category": "other", "reason": "DEMO: an account you personally prefer to filter." }
+  ]
+}

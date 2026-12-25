@@ -1,0 +1,9 @@
+/* X rewrites a post's class attribute on hover and re-render, so the data attribute is the durable marker. */
+[data-testid="tweet"][data-slop-shield="collapsed"] > :not(slop-shield-card),
+[data-testid="tweet"].slop-shield-collapsed > :not(slop-shield-card) { display: none !important; }
+[data-testid="tweet"][data-slop-shield="hidden"],
+[data-testid="tweet"].slop-shield-hidden { display: none !important; }
+
+/* Highlight mode: post stays visible, marked with an amber edge and a label. */
+[data-testid="tweet"][data-slop-shield="highlight"],
+[data-testid="tweet"].slop-shield-highlight { box-shadow: inset 3px 0 0 #f4a52a !important; background-color: rgba(244, 165, 42, .05) !important; }
