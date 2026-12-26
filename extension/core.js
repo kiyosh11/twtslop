@@ -304,9 +304,9 @@
   // Page scripts: after the extension is reloaded or updated, scripts already
   // running in an open X tab lose their connection ("Extension context
   // invalidated"). Say so plainly and offer a refresh, once per tab.
-  const STALE = "Slop Shield was updated. Refresh this X tab to keep using it.";
+  const STALE = "Slop Shield was reloaded or updated. Refresh this X tab to keep using it.";
   let staleShown = false;
-  function isStale(error) { return /context invalidated|Extension context|receiving end does not exist/i.test(String(error?.message || error)) || (typeof chrome !== "undefined" && chrome.runtime && !chrome.runtime.id); }
+  function isStale(error) { return /context invalidated/i.test(String(error?.message || error)) || (typeof chrome !== "undefined" && chrome.runtime && !chrome.runtime.id); }
   function showStale() {
     if (staleShown || typeof document === "undefined" || !/^(www\.)?x\.com$/.test(location.hostname) || !document.body) return;
     staleShown = true;
@@ -318,10 +318,20 @@
     const close = document.createElement("button"); close.className = "x"; close.textContent = "✕"; close.setAttribute("aria-label", "Dismiss"); close.addEventListener("click", () => host.remove());
     shadow.append(style, text, go, close); document.body.append(host);
   }
+  // "Receiving end does not exist" with a live runtime.id only means the
+  // background worker is not listening yet. The message was never delivered,
+  // so retrying is safe; it is not a reason to ask for a refresh.
   async function runtimeSend(message) {
     let response;
-    try { response = await chrome.runtime.sendMessage(message); }
-    catch (error) { if (isStale(error)) { showStale(); throw new Error(STALE); } throw error; }
+    for (let attempt = 0; ; attempt++) {
+      try { response = await chrome.runtime.sendMessage(message); break; }
+      catch (error) {
+        if (isStale(error)) { showStale(); throw new Error(STALE); }
+        if (!/receiving end does not exist/i.test(String(error?.message || error))) throw error;
+        if (attempt >= 2) throw new Error("Slop Shield is not responding right now. Try again in a moment.");
+        await new Promise(resolve => setTimeout(resolve, 250 * (attempt + 1)));
+      }
+    }
     if (response === undefined && isStale("")) { showStale(); throw new Error(STALE); }
     return response;
   }
