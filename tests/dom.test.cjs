@@ -700,3 +700,25 @@ test('a stale tab (extension reloaded) shows a clear refresh prompt instead of "
     assert.equal(w.document.querySelectorAll('slop-shield-stale').length, 1, 'never stacks');
   } finally { dom.window.close(); }
 });
+test('a background worker that is briefly unavailable is retried without a refresh prompt', async () => {
+  const dom = new JSDOM('<html><body></body></html>', { url: 'https://x.com/home', runScripts: 'outside-only' });
+  const w = dom.window;
+  let calls = 0, failures = 1;
+  w.chrome = { runtime: { id: 'ext', async sendMessage() {
+    calls++;
+    if (failures-- > 0) throw new Error('Could not establish connection. Receiving end does not exist.');
+    return { ok: true };
+  } } };
+  try {
+    w.eval(source('core.js'));
+    assert.equal((await w.SlopCore.runtimeSend({ type: 'GET_FILTER' })).ok, true);
+    assert.equal(calls, 2);
+    calls = 0; failures = Infinity;
+    await assert.rejects(w.SlopCore.runtimeSend({ type: 'GET_FILTER' }), /not responding/);
+    assert.equal(calls, 3, 'retries are bounded');
+    assert.equal(w.document.querySelectorAll('slop-shield-stale').length, 0);
+    delete w.chrome.runtime.id;
+    await assert.rejects(w.SlopCore.runtimeSend({ type: 'GET_FILTER' }), /Refresh this X tab/);
+    assert.equal(w.document.querySelectorAll('slop-shield-stale').length, 1);
+  } finally { dom.window.close(); }
+});
